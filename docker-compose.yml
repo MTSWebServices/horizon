@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: 123UsedForTestOnly
       POSTGRES_INITDB_ARGS: --encoding=UTF-8 --lc-collate=C --lc-ctype=C
     ports:
-      - 5432:5432
+      - 127.0.0.1:5432:5432
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -31,7 +31,7 @@ services:
     volumes:
       - ./config.docker.yml:/app/config.yml:ro
     ports:
-      - 8000:8000
+      - 127.0.0.1:8000:8000
     depends_on:
       db:
         condition: service_healthy
