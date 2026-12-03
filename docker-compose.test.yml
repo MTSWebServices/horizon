@@ -10,7 +10,7 @@ services:
     ports:
       - 127.0.0.1:5432:5432
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data:rw
     healthcheck:
       test: [CMD-SHELL, 'pg_isready -d $${POSTGRES_DB} -U $${POSTGRES_USER}']
       start_period: 5s
@@ -34,11 +34,11 @@ services:
       - 127.0.0.1:8000:8000
     volumes:
       - ./config.docker.yml:/app/config.yml:ro
-      - ./horizon:/app/horizon
-      - ./docs/_static:/app/mddocs/docs/_static
-      - ./reports:/app/reports
-      - ./tests:/app/tests
-      - ./pyproject.toml:/app/pyproject.toml
+      - ./horizon:/app/horizon:ro
+      - ./docs/_static:/app/mddocs/docs/_static:ro
+      - ./reports:/app/reports:rw
+      - ./tests:/app/tests:ro
+      - ./pyproject.toml:/app/pyproject.toml:ro
 
   ldap:
     image: thoteam/slapd-server-mock

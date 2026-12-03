@@ -89,7 +89,6 @@ ldap = [
 ]
 
 [dependency-groups]
-# pytest-lazy-fixture doesn't support pytest 8.x+
 test = [
   "pytest~=9.2.0",
   "coverage>=7.16.1",
@@ -106,7 +105,7 @@ test = [
 ]
 dev = [
   "mypy~=2.4.1",
-  "prek~=0.5.9",
+  "prek~=0.6.0",
   "ruff~=0.17.3",
   "sqlalchemy[mypy,asyncio]~=2.1.4",
   "types-pyyaml~=6.0.12",
